@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskly - Professional Task Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --primary-light: #E6F0FF;
+            --success: #00C853;
+            --warning: #FF9800;
+            --danger: #FF3D00;
+            --text-primary: #1A1A1A;
+            --text-secondary: #666666;
+            --text-tertiary: #999999;
+            --border: #E0E0E0;
+            --background: #F8F9FA;
+            --surface: #FFFFFF;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 25px rgba(0,0,0,0.15);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .nav {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-inner {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 20px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 22px;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), #0052CC);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .clock {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            padding: 0 12px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 500;
+            font-family: 'Lexend', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--background);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #00B248;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #E63700;
+        }
+
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 40px 32px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .page-subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .column {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            border: 1px solid var(--border);
+            min-height: 500px;
+        }
+
+        .column-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .column-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            background: var(--background);
+            color: var(--text-secondary);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .tasks {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .task:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .task.overdue {
+            border-left: 4px solid var(--danger);
+            background: linear-gradient(to right, #FFF5F5, var(--surface));
+        }
+
+        .task.upcoming {
+            border-left: 4px solid var(--primary);
+            background: linear-gradient(to right, var(--primary-light), var(--surface));
+        }
+
+        .task-title {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .task-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .task-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .task-date, .task-comments, .task-countdown {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text-tertiary);
+            background: var(--background);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+        }
+
+        .task-date.overdue {
+            color: var(--danger);
+            background: #FFF5F5;
+        }
+
+        .task-date.upcoming {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .task-countdown.urgent {
+            color: var(--danger);
+            background: #FFF5F5;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 6px;
+            padding-top: 12px;
+            border-top: 1px solid var(--background);
+            flex-wrap: wrap;
+        }
+
+        .task-btn {
+            padding: 8px 14px;
+            border: none;
+            background: var(--background);
+            color: var(--text-secondary);
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Lexend', sans-serif;
+        }
+
+        .task-btn:hover {
+            background: var(--border);
+        }
+
+        .task-btn.primary {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .task-btn.primary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .task-btn.success {
+            background: #E8F5E9;
+            color: var(--success);
+        }
+
+        .task-btn.success:hover {
+            background: var(--success);
+            color: white;
+        }
+
+        .task-btn.danger {
+            background: #FFEBEE;
+            color: var(--danger);
+        }
+
+        .task-btn.danger:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-tertiary);
+            font-size: 14px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-dialog {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            padding: 24px 28px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--background);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--border);
+        }
+
+        .modal-body {
+            padding: 28px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 20px 28px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            background: var(--background);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-family: 'Lexend', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-help {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-top: 6px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .comments-section {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .comments-header {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .comment-input {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .comment {
+            background: var(--background);
+            padding: 12px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .comment-delete {
+            background: none;
+            border: none;
+            color: var(--text-tertiary);
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .comment-delete:hover {
+            color: var(--danger);
+        }
+
+        .bg-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .bg-option {
+            height: 80px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .bg-option:hover {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .confirm-dialog {
+            text-align: center;
+            padding: 32px;
+        }
+
+        .confirm-icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+        }
+
+        .confirm-message {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .confirm-task {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+            padding: 12px;
+            background: var(--background);
+            border-radius: var(--radius-md);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            background: var(--text-primary);
+            color: white;
+            padding: 16px 24px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-xl);
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+            z-index: 3000;
+        }
+
+        .toast.show {
+            display: block;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .toast.success { background: var(--success); }
+        .toast.error { background: var(--danger); }
+
+        @media (max-width: 1024px) {
+            .board { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-inner, .container { padding: 16px 20px; }
+            .form-row { grid-template-columns: 1fr; }
+            .bg-grid { grid-template-columns: repeat(3, 1fr); }
+            .clock { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner">
+            <div class="brand">
+                <div class="brand-icon">✓</div>
+                <span>Taskly</span>
+            </div>
+            <div class="nav-actions">
+                <div class="clock" id="currentTime"></div>
+                <button class="btn btn-secondary" data-action="open-bg-modal">🎨 Fon</button>
+                <button class="btn btn-primary" data-action="open-task-modal">+ Vazifa</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Mening Vazifalarim</h1>
+            <p class="page-subtitle">Professional tarzda vazifalarni boshqaring</p>
+        </div>
+
+        <div class="board">
+            <div class="column">
+                <div class="column-header">
+                    <div class="column-title"><span>📋</span><span>Rejada</span></div>
+                    <span class="badge" id="count-todo">0</span>
+                </div>
+                <div class="tasks" id="list-todo"></div>
+            </div>
+
+            <div class="column">
+                <div class="column-header">
+                    <div class="column-title"><span>⚡</span><span>Jarayonda</span></div>
+                    <span class="badge" id="count-inprogress">0</span>
+                </div>
+                <div class="tasks" id="list-inprogress"></div>
+            </div>
+
+            <div class="column">
+                <div class="column-header">
+                    <div class="column-title"><span>✅</span><span>Bajarildi</span></div>
+                    <span class="badge" id="count-done">0</span>
+                </div>
+                <div class="tasks" id="list-done"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="taskModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Yangi vazifa</h2>
+                <button class="modal-close" data-action="close-task-modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Vazifa nomi *</label>
+                    <input type="text" class="form-input" id="taskTitle" placeholder="Vazifani kiriting...">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tavsif</label>
+                    <textarea class="form-textarea" id="taskDesc" placeholder="Qo'shimcha ma'lumot"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">📅 Sana</label>
+                        <input type="date" class="form-input" id="taskDate">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">🕐 Vaqt</label>
+                        <input type="time" class="form-input" id="taskTime">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Holat</label>
+                    <select class="form-select" id="taskStatus">
+                        <option value="todo">Rejada</option>
+                        <option value="inprogress">Jarayonda</option>
+                        <option value="done">Bajarildi</option>
+                    </select>
+                    <p class="form-help">Vaqt kelganda vazifa avtomatik jarayonga o'tadi</p>
+                </div>
+                <div class="comments-section" id="commentsSection" style="display:none;">
+                    <div class="comments-header">💬 Izohlar</div>
+                    <div class="comment-input">
+                        <input type="text" class="form-input" id="commentInput" placeholder="Izoh qo'shing...">
+                        <button class="btn btn-primary" data-action="add-comment">+</button>
+                    </div>
+                    <div class="comments-list" id="commentsList"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-action="close-task-modal">Bekor</button>
+                <button class="btn btn-primary" data-action="save-task">Saqlash</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="bgModal">
+        <div class="modal-dialog" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2 class="modal-title">Fon tanlash</h2>
+                <button class="modal-close" data-action="close-bg-modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="bg-grid">
+                    <div class="bg-option" style="background:#F8F9FA" data-bg="#F8F9FA"></div>
+                    <div class="bg-option" style="background:linear-gradient(135deg,#667eea,#764ba2)" data-bg="linear-gradient(135deg,#667eea,#764ba2)"></div>
+                    <div class="bg-option" style="background:linear-gradient(135deg,#0066FF,#00C9FF)" data-bg="linear-gradient(135deg,#0066FF,#00C9FF)"></div>
+                    <div class="bg-option" style="background:linear-gradient(135deg,#f093fb,#f5576c)" data-bg="linear-gradient(135deg,#f093fb,#f5576c)"></div>
+                    <div class="bg-option" style="background:linear-gradient(135deg,#4facfe,#00f2fe)" data-bg="linear-gradient(135deg,#4facfe,#00f2fe)"></div>
+                    <div class="bg-option" style="background:linear-gradient(135deg,#43e97b,#38f9d7)" data-bg="linear-gradient(135deg,#43e97b,#38f9d7)"></div>
+                    <div class="bg-option" style="background:linear-gradient(135deg,#fa709a,#fee140)" data-bg="linear-gradient(135deg,#fa709a,#fee140)"></div>
+                    <div class="bg-option" style="background:linear-gradient(135deg,#30cfd0,#330867)" data-bg="linear-gradient(135deg,#30cfd0,#330867)"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="confirmModal">
+        <div class="modal-dialog" style="max-width:440px;">
+            <div class="confirm-dialog">
+                <div class="confirm-icon">⚠️</div>
+                <div class="confirm-message">Vazifani o'chirmoqchimisiz?</div>
+                <div class="confirm-task" id="confirmTaskName"></div>
+                <div style="display:flex;gap:12px;justify-content:center;">
+                    <button class="btn btn-secondary" data-action="close-confirm-modal">Yo'q</button>
+                    <button class="btn btn-danger" data-action="confirm-delete">Ha, o'chirish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let tasks = [];
+        let taskToDelete = null;
+        let editingTaskId = null;
+        let currentTaskComments = [];
+
+        window.onload = function() {
+            loadTasks();
+            renderTasks();
+            loadBg();
+            updateClock();
+            setInterval(updateClock, 1000);
+            
+            // Har 10 soniyada tekshirish (test uchun)
+            setInterval(checkDeadlines, 10000);
+            
+            // Darhol tekshirish
+            checkDeadlines();
+            
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+
+            // Setup event listeners
+            setupEventListeners();
+
+            console.log('App loaded. Tasks:', tasks);
+        };
+
+        function setupEventListeners() {
+            // Navigation buttons
+            document.querySelector('[data-action="open-bg-modal"]').addEventListener('click', openBgModal);
+            document.querySelector('[data-action="open-task-modal"]').addEventListener('click', openTaskModal);
+
+            // Task modal buttons
+            document.querySelectorAll('[data-action="close-task-modal"]').forEach(btn => {
+                btn.addEventListener('click', closeTaskModal);
+            });
+            document.querySelector('[data-action="save-task"]').addEventListener('click', saveTask);
+            document.querySelector('[data-action="add-comment"]').addEventListener('click', addComment);
+
+            // Background modal
+            document.querySelector('[data-action="close-bg-modal"]').addEventListener('click', closeBgModal);
+            
+            // Confirm modal
+            document.querySelector('[data-action="close-confirm-modal"]').addEventListener('click', closeConfirmModal);
+            document.querySelector('[data-action="confirm-delete"]').addEventListener('click', confirmDelete);
+
+            // Background options
+            document.querySelectorAll('.bg-option').forEach(opt => {
+                opt.addEventListener('click', function() {
+                    changeBg(this.dataset.bg);
+                });
+            });
+
+            // Comment input Enter key
+            document.getElementById('commentInput').addEventListener('keypress', e => {
+                if (e.key === 'Enter') addComment();
+            });
+
+            // Close modals on backdrop click
+            ['taskModal', 'bgModal', 'confirmModal'].forEach(id => {
+                document.getElementById(id).addEventListener('click', e => {
+                    if (e.target.id === id) {
+                        if (id === 'taskModal') closeTaskModal();
+                        if (id === 'bgModal') closeBgModal();
+                        if (id === 'confirmModal') closeConfirmModal();
+                    }
+                });
+            });
+
+            // ESC key to close modals
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') {
+                    closeTaskModal();
+                    closeBgModal();
+                    closeConfirmModal();
+                }
+            });
+
+            // Event delegation for task buttons (dynamically created)
+            document.addEventListener('click', handleTaskButtonClick);
+        }
+
+        function handleTaskButtonClick(e) {
+            const btn = e.target.closest('[data-action]');
+            if (!btn) return;
+
+            const action = btn.dataset.action;
+            const id = btn.dataset.id ? parseInt(btn.dataset.id) : null;
+            const status = btn.dataset.status;
+
+            if (action === 'edit-task') {
+                editTask(id);
+            } else if (action === 'move-task') {
+                moveTask(id, status);
+            } else if (action === 'delete-task') {
+                deleteTask(id);
+            } else if (action === 'delete-comment') {
+                deleteComment(id);
+            }
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const time = now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
+            const date = now.toLocaleDateString('uz-UZ', { day: 'numeric', month: 'long' });
+            document.getElementById('currentTime').textContent = `${time} • ${date}`;
+        }
+
+        function loadTasks() {
+            const saved = localStorage.getItem('taskly_data');
+            if (saved) tasks = JSON.parse(saved);
+        }
+
+        function saveTasks() {
+            localStorage.setItem('taskly_data', JSON.stringify(tasks));
+        }
+
+        function renderTasks() {
+            ['todo', 'inprogress', 'done'].forEach(status => {
+                document.getElementById('list-' + status).innerHTML = '';
+            });
+
+            let counts = { todo: 0, inprogress: 0, done: 0 };
+            const now = new Date();
+
+            tasks.forEach(task => {
+                const el = createTaskElement(task, now);
+                document.getElementById('list-' + task.status).appendChild(el);
+                counts[task.status]++;
+            });
+
+            Object.keys(counts).forEach(status => {
+                document.getElementById('count-' + status).textContent = counts[status];
+                if (counts[status] === 0) {
+                    document.getElementById('list-' + status).innerHTML = '<div class="empty">Vazifalar yo\'q</div>';
+                }
+            });
+        }
+
+        function createTaskElement(task, now) {
+            const div = document.createElement('div');
+            div.className = 'task';
+
+            let status = '';
+            let countdown = '';
+            
+            if (task.date && task.time && task.status !== 'done') {
+                const deadline = new Date(task.date + ' ' + task.time);
+                const diff = deadline - now;
+                
+                if (diff < 0) {
+                    status = 'overdue';
+                    div.classList.add('overdue');
+                } else {
+                    if (diff < 24 * 60 * 60 * 1000) {
+                        status = 'upcoming';
+                        div.classList.add('upcoming');
+                    }
+                    
+                    const hours = Math.floor(diff / (1000 * 60 * 60));
+                    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const days = Math.floor(hours / 24);
+                    
+                    if (days > 0) {
+                        countdown = `${days} kun ${hours % 24} soat qoldi`;
+                    } else if (hours > 0) {
+                        countdown = `${hours} soat ${minutes} daqiqa qoldi`;
+                    } else {
+                        countdown = `${minutes} daqiqa qoldi`;
+                    }
+                }
+            }
+
+            let html = `<div class="task-title">${escapeHtml(task.title)}</div>`;
+            
+            if (task.description) {
+                html += `<div class="task-desc">${escapeHtml(task.description)}</div>`;
+            }
+
+            if (task.date || task.time || task.comments?.length || countdown) {
+                html += '<div class="task-meta">';
+                
+                if (task.date || task.time) {
+                    html += `<div class="task-date ${status}">`;
+                    if (task.date) {
+                        const d = new Date(task.date);
+                        const months = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
+                        html += `📅 ${d.getDate()} ${months[d.getMonth()]}`;
+                    }
+                    if (task.time) html += ` 🕐 ${task.time}`;
+                    if (status === 'overdue') html += ' • Kech qoldingiz';
+                    html += '</div>';
+                }
+
+                if (countdown && status !== 'overdue') {
+                    html += `<div class="task-countdown ${status === 'upcoming' ? 'urgent' : ''}">⏱️ ${countdown}</div>`;
+                }
+
+                if (task.comments?.length) {
+                    html += `<div class="task-comments">💬 ${task.comments.length}</div>`;
+                }
+
+                html += '</div>';
+            }
+
+            html += '<div class="task-actions">';
+            html += `<button class="task-btn primary" data-action="edit-task" data-id="${task.id}">Tahrirlash</button>`;
+            
+            if (task.status === 'todo') {
+                html += `<button class="task-btn" data-action="move-task" data-id="${task.id}" data-status="inprogress">Boshlash</button>`;
+            } else if (task.status === 'inprogress') {
+                html += `<button class="task-btn" data-action="move-task" data-id="${task.id}" data-status="todo">Qaytarish</button>`;
+                html += `<button class="task-btn success" data-action="move-task" data-id="${task.id}" data-status="done">Tugallash</button>`;
+            } else {
+                html += `<button class="task-btn" data-action="move-task" data-id="${task.id}" data-status="inprogress">Qayta ishlash</button>`;
+            }
+
+            html += `<button class="task-btn danger" data-action="delete-task" data-id="${task.id}">O'chirish</button>`;
+            html += '</div>';
+
+            div.innerHTML = html;
+            return div;
+        }
+
+        function openTaskModal() {
+            editingTaskId = null;
+            currentTaskComments = [];
+            document.getElementById('modalTitle').textContent = 'Yangi vazifa';
+            document.getElementById('taskTitle').value = '';
+            document.getElementById('taskDesc').value = '';
+            document.getElementById('taskDate').value = '';
+            document.getElementById('taskTime').value = '';
+            document.getElementById('taskStatus').value = 'todo';
+            document.getElementById('commentsSection').style.display = 'none';
+            document.getElementById('taskModal').classList.add('active');
+            setTimeout(() => document.getElementById('taskTitle').focus(), 100);
+        }
+
+        function closeTaskModal() {
+            document.getElementById('taskModal').classList.remove('active');
+        }
+
+        function editTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (!task) return;
+
+            editingTaskId = id;
+            currentTaskComments = task.comments || [];
+            
+            document.getElementById('modalTitle').textContent = 'Vazifani tahrirlash';
+            document.getElementById('taskTitle').value = task.title;
+            document.getElementById('taskDesc').value = task.description || '';
+            document.getElementById('taskDate').value = task.date || '';
+            document.getElementById('taskTime').value = task.time || '';
+            document.getElementById('taskStatus').value = task.status;
+            document.getElementById('commentsSection').style.display = 'block';
+            renderComments();
+            document.getElementById('taskModal').classList.add('active');
+        }
+
+        function saveTask() {
+            const title = document.getElementById('taskTitle').value.trim();
+            
+            if (!title) {
+                showToast('Vazifa nomini kiriting', 'error');
+                return;
+            }
+
+            const taskData = {
+                title: title,
+                description: document.getElementById('taskDesc').value.trim(),
+                date: document.getElementById('taskDate').value,
+                time: document.getElementById('taskTime').value,
+                status: document.getElementById('taskStatus').value,
+                comments: currentTaskComments,
+                autoMoved: false // Reset auto-moved flag
+            };
+
+            if (editingTaskId) {
+                const task = tasks.find(t => t.id === editingTaskId);
+                Object.assign(task, taskData);
+                console.log('Updated task:', task);
+                showToast('Vazifa yangilandi', 'success');
+            } else {
+                const newTask = { 
+                    id: Date.now(), 
+                    ...taskData,
+                    createdAt: new Date().toISOString()
+                };
+                tasks.push(newTask);
+                console.log('New task created:', newTask);
+                showToast('Vazifa qo\'shildi', 'success');
+            }
+
+            saveTasks();
+            renderTasks();
+            closeTaskModal();
+            
+            // Darhol tekshirish
+            setTimeout(() => checkDeadlines(), 100);
+        }
+
+        function moveTask(id, newStatus) {
+            const task = tasks.find(t => t.id === id);
+            if (!task) return;
+
+            task.status = newStatus;
+            saveTasks();
+            renderTasks();
+            
+            const messages = {
+                todo: 'Vazifa rejaga qaytarildi',
+                inprogress: 'Vazifa jarayonga o\'tdi',
+                done: 'Vazifa tugallandi! 🎉'
+            };
+            showToast(messages[newStatus], 'success');
+        }
+
+        function deleteTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (!task) return;
+
+            taskToDelete = id;
+            document.getElementById('confirmTaskName').textContent = task.title;
+            document.getElementById('confirmModal').classList.add('active');
+        }
+
+        function confirmDelete() {
+            tasks = tasks.filter(t => t.id !== taskToDelete);
+            saveTasks();
+            renderTasks();
+            showToast('Vazifa o\'chirildi', 'success');
+            closeConfirmModal();
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.remove('active');
+            taskToDelete = null;
+        }
+
+        function addComment() {
+            const input = document.getElementById('commentInput');
+            const text = input.value.trim();
+            
+            if (!text) return;
+
+            currentTaskComments.push({ id: Date.now(), text: text });
+            input.value = '';
+            renderComments();
+        }
+
+        function deleteComment(id) {
+            currentTaskComments = currentTaskComments.filter(c => c.id !== id);
+            renderComments();
+        }
+
+        function renderComments() {
+            const list = document.getElementById('commentsList');
+            
+            if (!currentTaskComments.length) {
+                list.innerHTML = '<div class="empty" style="padding:20px">Izohlar yo\'q</div>';
+                return;
+            }
+
+            list.innerHTML = currentTaskComments.map(c => `
+                <div class="comment">
+                    <div>${escapeHtml(c.text)}</div>
+                    <button class="comment-delete" data-action="delete-comment" data-id="${c.id}">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function checkDeadlines() {
+            const now = new Date();
+            let changed = false;
+
+            tasks.forEach(task => {
+                if (task.date && task.time && task.status === 'todo' && !task.autoMoved) {
+                    const deadline = new Date(task.date + ' ' + task.time);
+                    
+                    console.log('Checking task:', task.title);
+                    console.log('Current time:', now);
+                    console.log('Deadline:', deadline);
+                    console.log('Should move?', now >= deadline);
+                    
+                    if (now >= deadline) {
+                        task.status = 'inprogress';
+                        task.autoMoved = true;
+                        changed = true;
+                        
+                        console.log('Moving task to inprogress:', task.title);
+                        showToast('⏰ ' + task.title + ' - jarayonga o\'tdi!', 'success');
+                        
+                        if ('Notification' in window && Notification.permission === 'granted') {
+                            new Notification('Vazifa vaqti!', { 
+                                body: task.title,
+                                icon: '⏰'
+                            });
+                        }
+                    }
+                }
+            });
+
+            if (changed) {
+                console.log('Tasks changed, saving and re-rendering');
+                saveTasks();
+            }
+            
+            // Har safar render qilamiz (countdown yangilanishi uchun)
+            renderTasks();
+        }
+
+        function openBgModal() {
+            document.getElementById('bgModal').classList.add('active');
+        }
+
+        function closeBgModal() {
+            document.getElementById('bgModal').classList.remove('active');
+        }
+
+        function changeBg(bg) {
+            document.body.style.background = bg;
+            localStorage.setItem('taskly_bg', bg);
+            showToast('Fon o\'zgartirildi', 'success');
+        }
+
+        function loadBg() {
+            const saved = localStorage.getItem('taskly_bg');
+            if (saved) document.body.style.background = saved;
+        }
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.className = 'toast show ' + type;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
